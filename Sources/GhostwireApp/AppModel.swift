@@ -219,7 +219,7 @@ final class AppModel {
 
     /// A blank request for API testing.
     func newRequest() {
-        let session = ReplaySession(title: "New Request", target: "https://httpbin.org",
+        let session = ReplaySession(title: "Request \(replays.count + 1)", target: "https://httpbin.org",
                                     text: "GET /get HTTP/1.1\nHost: httpbin.org\nAccept: application/json\n\n")
         replays.append(session)
         sidebar = .replay(session.id)
