@@ -20,10 +20,16 @@ struct GhostwireApp: App {
             MainView()
                 .environment(model)
                 .frame(minWidth: 980, minHeight: 640)
+                .sheet(isPresented: Bindable(model).showWelcome) {
+                    WelcomeView().environment(model)
+                }
                 .task {
                     await model.refreshTrust()
                     // `open Ghostwire.app --args --start-proxy`: start capturing without opening a browser.
-                    if CommandLine.arguments.contains("--start-proxy") { await model.startProxy() }
+                    if CommandLine.arguments.contains("--start-proxy") {
+                        if !CommandLine.arguments.contains("--welcome") { model.showWelcome = false }
+                        await model.startProxy()
+                    }
                     // `--new-request`: open a blank Replay and send it (used to check the Replay screen).
                     if CommandLine.arguments.contains("--new-request") {
                         model.newRequest()
@@ -74,6 +80,7 @@ struct ProxyCommands: Commands {
             Button("Trust Certificate…") { Task { await model.trustCA() } }
                 .disabled(model.caTrusted)
             Button("Show Certificate in Finder") { model.showCAInFinder() }
+            Button("Setup…") { model.showWelcome = true }
         }
     }
 }

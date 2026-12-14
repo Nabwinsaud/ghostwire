@@ -62,6 +62,8 @@ final class AppModel {
         didSet { UserDefaults.standard.set(mode.rawValue, forKey: "mode") }
     }
     var systemProxyOn = false
+    /// First-launch setup sheet (`--welcome` forces it, for checking the screen).
+    var showWelcome = !UserDefaults.standard.bool(forKey: "didWelcome") || CommandLine.arguments.contains("--welcome")
     var flows: [Flow] = []
     var selection: Set<Flow.ID> = []
     var search = ""
