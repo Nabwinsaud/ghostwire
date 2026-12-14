@@ -180,10 +180,12 @@ final class AppModel {
             _ = await Task.detached { SystemProxy.restore() }.value
             systemProxyOn = SystemProxy.isActive
         }
-        await proxy?.stop()
+        // Update the UI first: closing long-lived connections (video, keep-alive) can take a while.
+        let old = proxy
         proxy = nil
         isRunning = false
         activePort = nil
+        await old?.stop()
     }
 
     /// How many requests (in the current host) each filter would show.
@@ -220,7 +222,7 @@ final class AppModel {
     /// A blank request for API testing.
     func newRequest() {
         let session = ReplaySession(title: "Request \(replays.count + 1)", target: "https://httpbin.org",
-                                    text: "GET /get HTTP/1.1\nHost: httpbin.org\nAccept: application/json\n\n")
+                                    text: "GET /json HTTP/1.1\nHost: httpbin.org\nAccept: application/json\n\n")
         replays.append(session)
         sidebar = .replay(session.id)
     }

@@ -9,6 +9,12 @@ Everything runs locally: the proxy listens only on 127.0.0.1 and nothing is sent
 - **New Request** (⌘N): write API requests from scratch
 - **Learn mode** explains methods, status codes and headers in plain words
 
+![Capturing traffic](docs/traffic.png)
+
+**Replay**: edit any request and resend it with ⌘↩. Every attempt is kept.
+
+![Replay](docs/replay.png)
+
 ## Install
 
 ```sh
