@@ -129,5 +129,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         SystemProxy.restore() // never leave the Mac pointing at a proxy that's gone
+        AppModel.closeBrowser()  // same for the Ghostwire Chrome window
     }
 }

@@ -187,6 +187,7 @@ final class AppModel {
         proxy = nil
         isRunning = false
         activePort = nil
+        if mode == .separateChrome { Self.closeBrowser() }
         await old?.stop()
     }
 
@@ -298,6 +299,13 @@ final class AppModel {
                                               "--proxy-bypass-list=<-loopback>", // also capture localhost apps
                                               "--user-data-dir=\(profile)", "--no-first-run",
                                               "--no-default-browser-check", "https://example.com"])
+    }
+
+    /// Quits only the Chrome Ghostwire opened (its own profile folder). Without the proxy that window can't load anything.
+    nonisolated static func closeBrowser() {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Ghostwire").path
+        _ = Shell.runSync("/usr/bin/pkill", ["-TERM", "-f", "user-data-dir=\(dir)/"])
     }
 }
 
